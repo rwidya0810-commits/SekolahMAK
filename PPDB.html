@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPDB 2026 - MAK Babus Salam Mulyoharjo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Reset dan variabel */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --gray-color: #7f8c8d;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: #f5f7fa;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            color: var(--primary-color);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary-color);
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+        }
+        
+        .btn-success:hover {
+            background-color: #219653;
+        }
+        
+        .btn-warning {
+            background-color: var(--warning-color);
+        }
+        
+        .btn-warning:hover {
+            background-color: #e67e22;
+        }
+        
+        .btn-accent {
+            background-color: var(--accent-color);
+        }
+        
+        .btn-accent:hover {
+            background-color: #c0392b;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            color: var(--gray-color);
+        }
+        
+        .ppdb-badge {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            left: 0;
+            bottom: -5px;
+            transition: var(--transition);
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 180px 0 100px;
+            text-align: center;
+            margin-top: 90px;
+        }
+        
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .countdown {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 30px;
+            max-width: 800px;
+            margin: 40px auto 0;
+            backdrop-filter: blur(10px);
+        }
+        
+        .countdown-title {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--light-color);
+        }
+        
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .countdown-item {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            min-width: 100px;
+            text-align: center;
+        }
+        
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            line-height: 1;
+        }
+        
+        .countdown-label {
+            font-size: 0.9rem;
+            margin-top: 5px;
+            color: var(--light-color);
+        }
+        
+        /* Info PPDB */
+        .info {
+            padding: 100px 0;
+            background-color: white;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .info-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 5px solid var(--secondary-color);
+        }
+        
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .info-icon {
+            background-color: var(--light-color);
+            color: var(--secondary-color);
+            font-size: 2.5rem;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .info-content {
+            padding: 25px;
+        }
+        
+        .info-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        /* Jalur Pendaftaran */
+        .pathways {
+            padding: 100px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .pathways-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .pathway-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pathway-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: var(--secondary-color);
+        }
+        
+        .pathway-card:nth-child(2)::before {
+            background-color: var(--success-color);
+        }
+        
+        .pathway-card:nth-child(3)::before {
+            background-color: var(--warning-color);
+        }
+        
+        .pathway-card:nth-child(4)::before {
+            background-color: var(--accent-color);
+        }
+        
+        .pathway-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .pathway-icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+        
+        .pathway-card:nth-child(2) .pathway-icon {
+            color: var(--success-color);
+        }
+        
+        .pathway-card:nth-child(3) .pathway-icon {
+            color: var(--warning-color);
+        }
+        
+        .pathway-card:nth-child(4) .pathway-icon {
+            color: var(--accent-color);
+        }
+        
+        .pathway-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .pathway-features {
+            list-style: none;
+            text-align: left;
+            margin: 20px 0;
+        }
+        
+        .pathway-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .pathway-features i {
+            color: var(--success-color);
+            margin-top: 3px;
+        }
+        
+        /* Form Pendaftaran */
+        .registration {
+            padding: 100px 0;
+            background-color: white;
+        }
+        
+        .registration-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        
+        .form-header {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .form-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .form-body {
+            padding: 40px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+        
+        .required::after {
+            content: ' *';
+            color: var(--accent-color);
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .form-note {
+            background-color: var(--light-color);
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: var(--gray-color);
+        }
+        
+        .form-note i {
+            color: var(--warning-color);
+            margin-right: 10px;
+        }
+        
+        /* Jadwal */
+        .schedule {
+            padding: 100px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .schedule-table th {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            text-align: left;
+        }
+        
+        .schedule-table td {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .schedule-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .schedule-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .phase-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-right: 5px;
+        }
+        
+        .phase-1 {
+            background-color: #e3f2fd;
+            color: var(--secondary-color);
+        }
+        
+        .phase-2 {
+            background-color: #e8f5e9;
+            color: var(--success-color);
+        }
+        
+        .phase-3 {
+            background-color: #fff3e0;
+            color: var(--warning-color);
+        }
+        
+        /* FAQ */
+        .faq {
+            padding: 100px 0;
+            background-color: white;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .faq-question {
+            background-color: var(--light-color);
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+        
+        .faq-question:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .faq-question.active {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        
+        .faq-answer.active {
+            padding: 20px;
+            max-height: 500px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 70px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary-color);
+            padding-left: 5px;
+        }
+        
+        .contact-info {
+            list-style: none;
+        }
+        
+        .contact-info li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .contact-info i {
+            color: var(--secondary-color);
+            margin-top: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            overflow: hidden;
+            animation: modalFade 0.3s;
+        }
+        
+        @keyframes modalFade {
+            from {opacity: 0; transform: translateY(-50px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+        
+        .modal-header {
+            background-color: var(--success-color);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .modal-body {
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .modal-body i {
+            font-size: 4rem;
+            color: var(--success-color);
+            margin-bottom: 20px;
+        }
+        
+        .modal-body h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: white;
+            cursor: pointer;
+        }
+        
+        /* Responsiveness */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 15px;
+            }
+            
+            nav {
+                position: fixed;
+                top: 90px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: var(--shadow);
+                padding: 20px;
+                transform: translateY(-150%);
+                transition: var(--transition);
+                opacity: 0;
+                visibility: hidden;
+            }
+            
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            nav li {
+                border-bottom: 1px solid #eee;
+            }
+            
+            nav a {
+                display: block;
+                padding: 15px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+                margin-top: 90px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .countdown-timer {
+                gap: 10px;
+            }
+            
+            .countdown-item {
+                min-width: 80px;
+                padding: 10px;
+            }
+            
+            .countdown-number {
+                font-size: 2rem;
+            }
+            
+            .schedule-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .info-grid,
+            .pathways-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-body {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-img">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>MAK Babus Salam Mulyoharjo</h1>
+                    <p>Penerimaan Peserta Didik Baru 2026</p>
+                </div>
+                <div class="ppdb-badge">PPDB 2026</div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#info">Informasi</a></li>
+                    <li><a href="#pathways">Jalur Pendaftaran</a></li>
+                    <li><a href="#schedule">Jadwal</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#registration" class="btn btn-success">Daftar Sekarang</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Penerimaan Peserta Didik Baru 2026</h2>
+            <p>Selamat datang di portal PPDB MAK Babus Salam Mulyoharjo. Daftarkan diri Anda untuk menjadi bagian dari sekolah unggulan yang mencetak generasi berprestasi, berkarakter, dan siap menghadapi masa depan.</p>
+            <a href="#registration" class="btn btn-accent">Daftar Sekarang</a>
+            
+            <div class="countdown">
+                <div class="countdown-title">Pendaftaran Ditutup Dalam:</div>
+                <div class="countdown-timer" id="countdown">
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="days">00</div>
+                        <div class="countdown-label">Hari</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="hours">00</div>
+                        <div class="countdown-label">Jam</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="minutes">00</div>
+                        <div class="countdown-label">Menit</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="seconds">00</div>
+                        <div class="countdown-label">Detik</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Informasi PPDB -->
+    <section class="info" id="info">
+        <div class="container">
+            <h2 class="section-title">Informasi PPDB 2024</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Jadwal Penting</h3>
+                        <p>Pendaftaran dibuka mulai 1 Juni hingga 30 Juni 2026. Pengumuman hasil seleksi pada 10 Juli 2026.</p>
+                        <a href="#schedule" class="btn">Lihat Jadwal Lengkap</a>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Persyaratan</h3>
+                        <p>Calon siswa harus memenuhi persyaratan administrasi dan akademik sesuai dengan jalur pendaftaran yang dipilih.</p>
+                        <a href="#faq" class="btn">Lihat Persyaratan</a>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Kuota Penerimaan</h3>
+                        <p>Kuota siswa baru tahun ajaran 2026/2027 sebanyak 320 siswa, terbagi dalam 8 kelas dengan 40 siswa per kelas.</p>
+                        <a href="#pathways" class="btn">Lihat Jalur Pendaftaran</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jalur Pendaftaran -->
+    <section class="pathways" id="pathways">
+        <div class="container">
+            <h2 class="section-title">Jalur Pendaftaran</h2>
+            <div class="pathways-grid">
+                <div class="pathway-card">
+                    <div class="pathway-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3>Jalur Prestasi</h3>
+                    <p>Untuk siswa berprestasi akademik dan non-akademik tingkat nasional/provinsi/kabupaten.</p>
+                    <ul class="pathway-features">
+                        <li><i class="fas fa-check-circle"></i> Nilai rapor minimal 85</li>
+                        <li><i class="fas fa-check-circle"></i> Piagam prestasi tingkat kabupaten+</li>
+                        <li><i class="fas fa-check-circle"></i> Kuota: 40 siswa</li>
+                    </ul>
+                    <a href="#registration" class="btn btn-primary">Daftar Jalur Ini</a>
+                </div>
+                
+                <div class="pathway-card">
+                    <div class="pathway-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Jalur Zonasi</h3>
+                    <p>Prioritas untuk calon siswa yang bertempat tinggal di dalam radius zonasi sekolah.</p>
+                    <ul class="pathway-features">
+                        <li><i class="fas fa-check-circle"></i> Domisili dalam radius 5 km</li>
+                        <li><i class="fas fa-check-circle"></i> Nilai rapor minimal 75</li>
+                        <li><i class="fas fa-check-circle"></i> Kuota: 200 siswa</li>
+                    </ul>
+                    <a href="#registration" class="btn btn-success">Daftar Jalur Ini</a>
+                </div>
+                
+                <div class="pathway-card">
+                    <div class="pathway-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Jalur Afirmasi</h3>
+                    <p>Untuk siswa dari keluarga tidak mampu dengan kriteria khusus yang telah ditetapkan.</p>
+                    <ul class="pathway-features">
+                        <li><i class="fas fa-check-circle"></i> Kartu keluarga miskin</li>
+                        <li><i class="fas fa-check-circle"></i> Nilai rapor minimal 70</li>
+                        <li><i class="fas fa-check-circle"></i> Kuota: 40 siswa</li>
+                    </ul>
+                    <a href="#registration" class="btn btn-warning">Daftar Jalur Ini</a>
+                </div>
+                
+                <div class="pathway-card">
+                    <div class="pathway-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <h3>Jalur Perpindahan</h3>
+                    <p>Untuk siswa pindahan dari sekolah lain atau luar daerah dengan alasan tertentu.</p>
+                    <ul class="pathway-features">
+                        <li><i class="fas fa-check-circle"></i> Surat pindah sekolah</li>
+                        <li><i class="fas fa-check-circle"></i> Nilai rapor minimal 80</li>
+                        <li><i class="fas fa-check-circle"></i> Kuota: 40 siswa</li>
+                    </ul>
+                    <a href="#registration" class="btn btn-accent">Daftar Jalur Ini</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jadwal PPDB -->
+    <section class="schedule" id="schedule">
+        <div class="container">
+            <h2 class="section-title">Jadwal PPDB 2026</h2>
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th>Tahap</th>
+                        <th>Kegiatan</th>
+                        <th>Tanggal</th>
+                        <th>Keterangan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="phase-badge phase-1">Tahap 1</span></td>
+                        <td>Pendaftaran Online</td>
+                        <td>1 - 15 Juni 2026</td>
+                        <td>Via website ppdb.makbabussalammulyoharjo.sch.id</td>
+                    </tr>
+                    <tr>
+                        <td><span class="phase-badge phase-1">Tahap 1</span></td>
+                        <td>Verifikasi Berkas</td>
+                        <td>16 - 20 Juni 2026</td>
+                        <td>Di sekolah dengan membawa berkas asli</td>
+                    </tr>
+                    <tr>
+                        <td><span class="phase-badge phase-2">Tahap 2</span></td>
+                        <td>Seleksi Administrasi</td>
+                        <td>21 - 25 Juni 2026</td>
+                        <td>Penilaian berkas dan persyaratan</td>
+                    </tr>
+                    <tr>
+                        <td><span class="phase-badge phase-2">Tahap 2</span></td>
+                        <td>Tes Akademik (Jalur Prestasi)</td>
+                        <td>26 Juni 2026</td>
+                        <td>Khusus jalur prestasi</td>
+                    </tr>
+                    <tr>
+                        <td><span class="phase-badge phase-3">Tahap 3</span></td>
+                        <td>Pengumuman Hasil Seleksi</td>
+                        <td>10 Juli 2026</td>
+                        <td>Di website dan papan pengumuman sekolah</td>
+                    </tr>
+                    <tr>
+                        <td><span class="phase-badge phase-3">Tahap 3</span></td>
+                        <td>Daftar Ulang</td>
+                        <td>11 - 15 Juli 2026</td>
+                        <td>Bagi yang diterima</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Form Pendaftaran -->
+    <section class="registration" id="registration">
+        <div class="container">
+            <h2 class="section-title">Formulir Pendaftaran Online</h2>
+            <div class="registration-container">
+                <div class="form-header">
+                    <h3>Formulir Pendaftaran PPDB 2026</h3>
+                    <p>Isi data dengan lengkap dan benar</p>
+                </div>
+                <div class="form-body">
+                    <form id="registrationForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName" class="required">Nama Lengkap</label>
+                                <input type="text" id="fullName" name="fullName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="birthPlace" class="required">Tempat Lahir</label>
+                                <input type="text" id="birthPlace" name="birthPlace" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="birthDate" class="required">Tanggal Lahir</label>
+                                <input type="date" id="birthDate" name="birthDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="gender" class="required">Jenis Kelamin</label>
+                                <select id="gender" name="gender" required>
+                                    <option value="">Pilih Jenis Kelamin</option>
+                                    <option value="L">Laki-laki</option>
+                                    <option value="P">Perempuan</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="schoolOrigin" class="required">Asal Sekolah</label>
+                                <input type="text" id="schoolOrigin" name="schoolOrigin" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="nisn" class="required">NISN</label>
+                                <input type="text" id="nisn" name="nis

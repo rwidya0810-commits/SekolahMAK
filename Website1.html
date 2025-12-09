@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematika X SMA - SPLTV Learning Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --radius: 10px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), #1a252f);
+            color: white;
+            padding: 20px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 30px;
+        }
+        
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        /* Navigation */
+        .main-nav {
+            background: white;
+            padding: 15px 0;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-tabs {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .nav-tabs a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            padding: 10px 20px;
+            border-radius: 30px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-tabs a:hover, .nav-tabs a.active {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 40px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+        
+        /* Dashboard Section */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .dashboard-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .dashboard-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: var(--light);
+            border-radius: 5px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: var(--success);
+            border-radius: 5px;
+            transition: width 1s ease;
+        }
+        
+        /* Learning Styles Section */
+        .learning-styles {
+            margin-bottom: 50px;
+        }
+        
+        .style-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .style-tab {
+            padding: 15px 30px;
+            background: white;
+            border: 2px solid var(--secondary);
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .style-tab.active {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .style-content {
+            display: none;
+            background: white;
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+        
+        .style-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .module-content {
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 20px;
+        }
+        
+        /* Assessment Section */
+        .assessment-section {
+            margin-bottom: 50px;
+        }
+        
+        .assessment-tabs {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+        
+        .assessment-tab {
+            padding: 15px 40px;
+            background: white;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+        }
+        
+        .assessment-tab.active {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .assessment-content {
+            display: none;
+            background: white;
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+        
+        .assessment-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        .question {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .question-number {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        
+        .question-text {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        
+        .option {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .option:hover {
+            border-color: var(--secondary);
+            background: rgba(52, 152, 219, 0.05);
+        }
+        
+        .option.selected {
+            border-color: var(--secondary);
+            background: rgba(52, 152, 219, 0.1);
+        }
+        
+        .option input {
+            display: none;
+        }
+        
+        .checkmark {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #ddd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .option.selected .checkmark {
+            background: var(--secondary);
+            border-color: var(--secondary);
+        }
+        
+        .option.selected .checkmark::after {
+            content: '✓';
+            color: white;
+            font-size: 14px;
+        }
+        
+        .math-formula {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Times New Roman', serif;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+        
+        .submit-btn {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: block;
+            margin: 30px auto 0;
+        }
+        
+        .submit-btn:hover {
+            background: #27ae60;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+        }
+        
+        /* Results Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1001;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: var(--radius);
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            animation: modalFade 0.3s;
+        }
+        
+        @keyframes modalFade {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .result-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .success .result-icon {
+            color: var(--success);
+        }
+        
+        .warning .result-icon {
+            color: var(--warning);
+        }
+        
+        .modal-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .score-display {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 20px 0;
+            color: var(--primary);
+        }
+        
+        .close-modal {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .nav-tabs {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .nav-tabs a {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .style-tabs, .assessment-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .style-tab, .assessment-tab {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+        }
+        
+        /* Math specific styling */
+        .math-equation {
+            font-family: 'Times New Roman', serif;
+            font-size: 1.3rem;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            display: inline-block;
+        }
+        
+        .hint {
+            background: #fff8e1;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid var(--warning);
+        }
+        
+        .hint-title {
+            font-weight: bold;
+            color: var(--warning);
+            margin-bottom: 5px;
+        }
+        
+        .timer {
+            background: var(--accent);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-square-root-alt"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Matematika X SMA</h1>
+                        <p>Sistem Persamaan Linear Tiga Variabel (SPLTV)</p>
+                    </div>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar">S</div>
+                    <div>
+                        <div class="user-name">Siswa Kelas X</div>
+                        <div class="user-class">IPA 1</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-tabs">
+                <li><a href="#dashboard" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="#learning"><i class="fas fa-graduation-cap"></i> Gaya Belajar</a></li>
+                <li><a href="#sumatif"><i class="fas fa-file-alt"></i> Evaluasi Sumatif</a></li>
+                <li><a href="#remedial"><i class="fas fa-redo-alt"></i> Remedial</a></li>
+                <li><a href="#progress"><i class="fas fa-chart-line"></i> Progress</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Dashboard -->
+            <section id="dashboard" class="content-section">
+                <div class="section-title">
+                    <h2>Dashboard Pembelajaran</h2>
+                </div>
+                
+                <div class="dashboard">
+                    <div class="dashboard-card">
+                        <div class="card-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>Pemahaman Konsep SPLTV</h3>
+                        <p>Materi Sistem Persamaan Linear Tiga Variabel</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 75%"></div>
+                        </div>
+                        <p>75% Telah dipelajari</p>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3>Nilai Terakhir</h3>
+                        <p>Evaluasi Sumatif SPLTV</p>
+                        <div class="score-display" style="font-size: 2.5rem; color: var(--secondary);">85</div>
+                        <p>Nilai rata-rata kelas: 78</p>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Waktu Belajar</h3>
+                        <p>Total waktu pembelajaran</p>
+                        <div class="score-display" style="font-size: 2.5rem; color: var(--success);">12h</div>
+                        <p>Rekomendasi: 2 jam/minggu</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Learning Styles -->
+            <section id="learning" class="content-section" style="display: none;">
+                <div class="section-title">
+                    <h2>Gaya Belajar SPLTV</h2>
+                </div>
+                
+                <div class="learning-styles">
+                    <div class="style-tabs">
+                        <div class="style-tab active" data-style="video">Video Pembelajaran</div>
+                        <div class="style-tab" data-style="module">Modul Ajar</div>
+                        <div class="style-tab" data-style="interactive">Interaktif</div>
+                    </div>
+                    
+                    <!-- Video Pembelajaran -->
+                    <div class="style-content active" id="video-content">
+                        <h3><i class="fas fa-video"></i> Video Pembelajaran SPLTV</h3>
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/2j5V9uyq7p8" title="SPLTV" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <div class="module-content">
+                            <h4>Ringkasan Materi:</h4>
+                            <p><strong>Sistem Persamaan Linear Tiga Variabel (SPLTV)</strong> adalah sistem persamaan yang terdiri dari tiga persamaan linear dengan tiga variabel (biasanya x, y, z).</p>
+                            
+                            <h4>Bentuk Umum:</h4>
+                            <div class="math-formula">
+                                a₁x + b₁y + c₁z = d₁<br>
+                                a₂x + b₂y + c₂z = d₂<br>
+                                a₃x + b₃y + c₃z = d₃
+                            </div>
+                            
+                            <h4>Metode Penyelesaian:</h4>
+                            <ul>
+                                <li><strong>Metode Substitusi</strong>: Mengganti variabel dengan persamaan lain</li>
+                                <li><strong>Metode Eliminasi</strong>: Menghilangkan variabel dengan operasi penjumlahan/pengurangan</li>
+                                <li><strong>Metode Gabungan</strong>: Kombinasi substitusi dan eliminasi</li>
+                                <li><strong>Metode Determinan (Cramer)</strong>: Menggunakan matriks dan determinan</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Modul Ajar -->
+                    <div class="style-content" id="module-content">
+                        <h3><i class="fas fa-book"></i> Modul Ajar SPLTV</h3>
+                        <div class="module-content">
+                            <h4>Kompetensi Dasar:</h4>
+                            <p>3.2 Menyelesaikan masalah kontekstual yang berkaitan dengan Sistem Persamaan Linear Tiga Variabel (SPLTV)</p>
+                            
+                            <h4>Tujuan Pembelajaran:</h4>
+                            <ol>
+                                <li>Memahami konsep Sistem Persamaan Linear Tiga Variabel</li>
+                                <li>Menyelesaikan SPLTV dengan berbagai metode</li>
+                                <li>Mengaplikasikan SPLTV dalam masalah kontekstual</li>
+                            </ol>
+                            
+                            <h4>Materi Pembelajaran:</h4>
+                            
+                            <h5>A. Konsep Dasar SPLTV</h5>
+                            <p>SPLTV adalah sistem yang terdiri dari tiga persamaan linear dengan tiga variabel. Contoh:</p>
+                            <div class="math-equation">
+                                2x + 3y - z = 7<br>
+                                x - y + 2z = 4<br>
+                                3x + 2y + z = 10
+                            </div>
+                            
+                            <h5>B. Langkah-langkah Penyelesaian</h5>
+                            <p><strong>Metode Eliminasi-Substitusi:</strong></p>
+                            <ol>
+                                <li>Eliminasi salah satu variabel dari dua persamaan</li>
+                                <li>Dapatkan sistem dua persamaan dua variabel (SPLDV)</li>
+                                <li>Selesaikan SPLDV dengan eliminasi atau substitusi</li>
+                                <li>Substitusi nilai variabel yang telah didapat ke persamaan awal</li>
+                            </ol>
+                            
+                            <h5>C. Contoh Soal dan Penyelesaian</h5>
+                            <p><strong>Contoh:</strong> Tentukan nilai x, y, dan z dari sistem:</p>
+                            <div class="math-equation">
+                                x + y + z = 6<br>
+                                2x + y - z = 1<br>
+                                x + 2y + z = 8
+                            </div>
+                            
+                            <p><strong>Penyelesaian:</strong></p>
+                            <ol>
+                                <li>Eliminasi z dari persamaan (1) dan (2): (x+y+z) + (2x+y-z) = 6+1 → 3x+2y = 7</li>
+                                <li>Eliminasi z dari persamaan (2) dan (3): (2x+y-z) + (x+2y+z) = 1+8 → 3x+3y = 9</li>
+                                <li>Selesaikan sistem: 3x+2y=7 dan 3x+3y=9 → y=2, x=1</li>
+                                <li>Substitusi ke persamaan (1): 1+2+z=6 → z=3</li>
+                                <li>Jadi, solusi: x=1, y=2, z=3</li>
+                            </ol>
+                            
+                            <h5>D. Latihan Soal</h5>
+                            <p>Selesaikan SPLTV berikut:</p>
+                            <div class="math-equation">
+                                3x - 2y + z = 10<br>
+                                x + 3y - 2z = -1<br>
+                                2x - y + 3z = 11
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Interaktif -->
+                    <div class="style-content" id="interactive-content">
+                        <h3><i class="fas fa-mouse-pointer"></i> Pembelajaran Interaktif</h3>
+                        <div class="module-content">
+                            <h4>Simulator Penyelesaian SPLTV</h4>
+                            
+                            <div class="math-formula" style="text-align: left; padding: 20px;">
+                                <div id="interactive-equations">
+                                    <div class="equation">
+                                        <input type="number" id="a1" value="2" style="width: 50px;">x + 
+                                        <input type="number" id="b1" value="3" style="width: 50px;">y + 
+                                        <input type="number" id="c1" value="-1" style="width: 50px;">z = 
+                                        <input type="number" id="d1" value="7" style="width: 50px;">
+                                    </div>
+                                    <div class="equation">
+                                        <input type="number" id="a2" value="1" style="width: 50px;">x + 
+                                        <input type="number" id="b2" value="-1" style="width: 50px;">y + 
+                                        <input type="number" id="c2" value="2" style="width: 50px;">z = 
+                                        <input type="number" id="d2" value="4" style="width: 50px;">
+                                    </div>
+                                    <div class="equation">
+                                        <input type="number" id="a3" value="3" style="width: 50px;">x + 
+                                        <input type="number" id="b3" value="2" style="width: 50px;">y + 
+                                        <input type="number" id="c3" value="1" style="width: 50px;">z = 
+                                        <input type="number" id="d3" value="10" style="width: 50px;">
+                                    </div>
+                                </div>
+                                <button id="solve-btn" style="margin-top: 20px; padding: 10px 20px; background: var(--secondary); color: white; border: none; border-radius: 5px; cursor: pointer;">
+                                    Selesaikan SPLTV
+                                </button>
+                            </div>
+                            
+                            <div id="solution" style="margin-top: 30px; padding: 20px; background: #f0f8ff; border-radius: 8px; display: none;">
+                                <h4>Solusi:</h4>
+                                <p>Nilai x = <span id="sol-x">0</span></p>
+                                <p>Nilai y = <span id="sol-y">0</span></p>
+                                <p>Nilai z = <span id="sol-z">0</span></p>
+                            </div>
+                            
+                            <h4 style="margin-top: 40px;">Kuis Cepat</h4>
+                            <div class="question">
+                                <p><strong>Manakah yang BUKAN metode penyelesaian SPLTV?</strong></p>
+                                <div class="options">
+                                    <div class="option" data-answer="false">
+                                        <div class="checkmark"></div>
+                                        <span>Metode Eliminasi</span>
+                                    </div>
+                                    <div class="option" data-answer="false">
+                                        <div class="checkmark"></div>
+                                        <span>Metode Substitusi</span>
+                                    </div>
+                                    <div class="option" data-answer="true">
+                                        <div class="checkmark"></div>
+                                        <span>Metode Pythagoras</span>
+                                    </div>
+                                    <div class="option" data-answer="false">
+                                        <div class="checkmark"></div>
+                                        <span>Metode Determinan</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button id="check-answer" style="padding: 10px 20px; background: var(--success); color: white; border: none; border-radius: 5px; cursor: pointer; margin-top: 20px;">
+                                Cek Jawaban
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Evaluasi Sumatif -->
+            <section id="sumatif" class="content-section" style="display: none;">
+                <div class="section-title">
+                    <h2>Evaluasi Sumatif SPLTV</h2>
+                    <div class="timer" id="sumatif-timer">Waktu: 30:00</div>
+                </div>
+                
+                <div class="assessment-section">
+                    <div class="assessment-content active" id="sumatif-test">
+                        <h3>Soal Evaluasi Sumatif</h3>
+                        <p>Jawablah semua soal berikut dengan benar. Waktu pengerjaan: 30 menit.</p>
+                        
+                        <form id="sumatif-form">
+                            <!-- Soal 1 -->
+                            <div class="question">
+                                <span class="question-number">1</span>
+                                <div class="question-text">
+                                    <p>Diketahui sistem persamaan:</p>
+                                    <div class="math-equation">
+                                        x + y + z = 6<br>
+                                        2x - y + 3z = 13<br>
+                                        3x + 2y - z = 4
+                                    </div>
+                                    <p>Nilai dari x + 2y - z adalah...</p>
+                                </div>
+                                <div class="options">
+                                    <div class="option">
+                                        <input type="radio" name="q1" value="a">
+                                        <div class="checkmark"></div>
+                                        <span>2</span>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="q1" value="b">
+                                        <div class="checkmark"></div>
+                                        <span>3</span>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="q1" value="c">
+                                        <div class="checkmark"></div>
+                                        <span>4</span>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="q1" value="d">
+                                        <div class="checkmark"></div>
+                                        <span>5</span>
+                                    </div>
+                                </div>
+                                <div class="hint">
+                                    <div class="hint-title">Hint:</div>
+                                    Gunakan metode eliminasi untuk mencari nilai x, y, dan z terlebih dahulu.
+                                </div>
+                            </div>
+                            
+                            <!-- Soal 2 -->
+                            <div class="question">
+                                <span class="question-number">2</span>
+                                <div class="question-text">
+                                    <p>Jika sistem persamaan:</p>
+                                    <div class="math-equation">
+                                        2x - y + z = 5<br>
+                                        x + 3y - 2z = 1<br>
+                                        3x + 2y + z = 12
+                                    </div>
+                                    <p>Mempunyai penyelesaian (x, y, z), maka nilai dari x·y·z adalah...</p>
+                                </div>
+                                <div class="options">
+                                    <div class="option">
+                                        <input type="radio" name="q2" value="a">
+                                        <div class="checkmark"></div>
+                                        <span>6</span>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="q2" value="b">
+                                        <div class="checkmark"></div>
+                                        <span>12</span>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="q2" value="c">
+                                        <div class="checkmark"></div>
+                                        <span>18</span>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="q2" value="d">
+                                        <div class="checkmark"></div>
+                                        <span>24</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Soal 3 -->
+                            <div class="question">
+                                <span class="question-number">3</span>
+                                <div class="question-text">
+                                    <p>Tiga bilangan jumlahnya 15. Bilangan pertama ditambah dua kali bilangan kedua dikurangi bilangan ketiga sama dengan 5. Dua kali bilangan pertama ditambah bilangan kedua dikurangi tiga kali bilangan ketiga sama dengan 1. Bilangan terbesar adalah...</p>
+                                </div>
+                                <div class="options">
+                                    <div class="option">
+                                        <input type="radio" name="q3" value="a">
+                                        <div class="checkmark"></div>
+                                        <span>5</span>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="q3" value="b">
+                                        <div class="checkmark"></div>
+                                        <span>6</span>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="q3" value="c">
+                                        <div class="checkmark"></div>
+                                        <span>7</span>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="q3" value="d">
+                                        <div class="checkmark"></div>
+                                        <span>8</span>
+                                    </div>
+                                </div>
+                                <div class="hint">
+                                    <div class="hint-title">Petunjuk:</div>
+                                    Misalkan bilangan tersebut adalah x, y, z. Buat sistem persamaan dari informasi yang diberikan.
+                                </div>
+                            </div>
+                            
+                            <!-- Soal 4 -->
+                            <div class="question">
+                                <span class="question-number">4</span>
+                                <div class="question-text">
+                                    <p>Diketahui sistem persamaan linear:</p>
+                                    <div class="math-equation">
+                                        ax + by + cz = 6<br>
+                                        bx + cy + az = 8<br>
+                                        cx + ay + bz = 10
+                                    </div>
+                                    <p>Jika a + b + c = 3, maka nilai dari x + y + z adalah...</p>
+                                </div>
+                                <div class="options">
+                                    <div class="option">
+                                        <input type="radio" name="q4" value="a">
+                                        <div class="checkmark"></div>
+                                        <span>4</span>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="q4" value="b">
+                                        <div class
